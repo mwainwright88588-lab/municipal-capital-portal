@@ -237,6 +237,38 @@
     max-height: 88vh; overflow-y: auto; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
   }
   .hidden { display: none !important; }
+
+  /* Executive Governance & Agentic Readiness Panel */
+  .gov-eval-panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    margin-top: 22px; overflow: hidden;
+  }
+  .gov-eval-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 18px;
+  }
+  @media (max-width: 900px) { .gov-eval-grid { grid-template-columns: 1fr; } }
+  .gov-q-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .gov-q-tag {
+    font-size: 11px; font-weight: 800; text-transform: uppercase;
+    color: var(--accent); letter-spacing: 0.4px; margin-bottom: 6px;
+  }
+  .gov-q-text {
+    font-size: 14.5px; font-weight: 700; color: var(--navy);
+    margin-bottom: 12px; line-height: 1.45;
+  }
+  .gov-stance-box {
+    background: #ffffff; border-left: 3px solid var(--navy);
+    padding: 10px 12px; border-radius: 0 6px 6px 0; font-size: 13px; color: #334155;
+  }
+  .gov-controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    padding: 12px 18px; background: #eff6ff; border-top: 1px solid #bfdbfe;
+  }
+
 </style>
 </head>
 <body>
@@ -270,6 +302,7 @@
   <div class="mode-switch">
     <button class="mode-btn active" id="btnPublic" onclick="switchMode('public')">Public Resident Portal</button>
     <button class="mode-btn" id="btnM365" onclick="switchMode('m365')">M365 Dept. Head Login (Entra ID)</button>
+    <button class="mode-btn" id="btnGovEval" onclick="switchMode('goveval')">Municipal RFP &amp; Agentic Governance</button>
   </div>
 </header>
 
@@ -417,6 +450,60 @@
     </div>
   </div>
 </div>
+
+
+  <!-- MUNICIPAL RFP & AGENTIC GOVERNANCE VIEW -->
+  <div id="govEvalView" class="hidden">
+    <div class="m365-banner" style="background:#f0f9ff; border-color:#bae6fd;">
+      <div>
+        <strong style="color:var(--navy); font-size:15px;" id="govEvalHeader">Municipal Procurement &amp; AI Governance Mandate</strong>
+        <p style="font-size:13px; color:#334155;" id="govEvalSub">Mandatory vendor evaluation criteria required before deploying AI agents across municipal capital &amp; resident workflows.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-outline" onclick="copyGovQuestions()">Copy RFP Questions</button>
+        <button class="btn" onclick="logGovReview()">Log Municipal Governance Review</button>
+      </div>
+    </div>
+
+    <div class="gov-eval-panel" style="margin-top:0;">
+      <div class="panel-head">
+        <h2 id="govPanelTitle">Mandatory Municipal Vendor Evaluation Questions</h2>
+        <span style="font-size:12px; color:var(--muted);">Active for all 8 municipalities • Zero-Footprint &amp; Sovereign Guardrails</span>
+      </div>
+
+      <div class="gov-eval-grid">
+        <div class="gov-q-card">
+          <div>
+            <div class="gov-q-tag">Mandate 01 • Autonomous Agency vs. Passive Assistance</div>
+            <div class="gov-q-text">“Does your municipality merely assist its constituency, or can it represent their goals through autonomous action?”</div>
+          </div>
+          <div class="gov-stance-box" id="govAnswer1">
+            <strong>Municipal Operational Requirement:</strong> Passive copilots that only draft text leave staff with manual backlog. Our architecture deploys bounded, goal-oriented AI agents inside the municipality’s own M365/Entra ID tenant—executing multi-step workflows (triaging field notices, validating CIP milestones, preparing council packets) under distinct per-agent identity, least-privilege RBAC, and immutable audit logs.
+          </div>
+        </div>
+
+        <div class="gov-q-card">
+          <div>
+            <div class="gov-q-tag">Mandate 02 • Rigid Process vs. Outcome-Adapted Execution</div>
+            <div class="gov-q-text">“Is business execution built on a structured process, or can that process be adapted, with the help of AI agents, based on a constituency’s desired outcomes?”</div>
+          </div>
+          <div class="gov-stance-box" id="govAnswer2">
+            <strong>Municipal Operational Requirement:</strong> Statutory financial controls (authorized appropriations, bond ordinances, and Finance locks) remain strictly deterministic, while operational execution dynamically adapts around the municipality’s target outcomes—accelerating grant drawdowns, flood-mitigation readiness, or resident transparency without forcing departments into rigid one-size-fits-all software templates.
+          </div>
+        </div>
+      </div>
+
+      <div class="gov-controls">
+        <label style="font-size:12.5px; font-weight:700; color:var(--navy);">Simulate Municipal Executive Posture:</label>
+        <select id="govPostureSelect" onchange="updateGovPosture()" style="padding:7px 11px; border-radius:6px; border:1px solid #93c5fd; font-size:13px; font-weight:600;">
+          <option value="bounded">Accountable Autonomy (Human-on-the-Loop + Hard Finance Locks)</option>
+          <option value="outcome">Outcome-Driven Orchestration (Dynamic Multi-Agent CIP &amp; Grant Execution)</option>
+          <option value="audit">Strict Statutory Audit Mode (NIST Identity + Pre-Commit Human Sign-Off)</option>
+        </select>
+        <span id="govPostureNote" style="font-size:12.5px; color:#1e3a5f; font-weight:600;">Active Guardrail: Agents act autonomously on workflow routing &amp; drafting; dollar totals remain locked to Finance.</span>
+      </div>
+    </div>
+  </div>
 
 <!-- Project Detail Modal -->
 <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeModal()">
@@ -828,6 +915,7 @@ function selectTown(key, btn) {
   showOverlay = true;
   renderAll();
   renderM365Workbench();
+  renderGovEval();
 }
 
 function getFiltered() {
@@ -948,9 +1036,48 @@ function closeModal() {
 function switchMode(mode) {
   document.getElementById("btnPublic").classList.toggle("active", mode === "public");
   document.getElementById("btnM365").classList.toggle("active", mode === "m365");
+  document.getElementById("btnGovEval").classList.toggle("active", mode === "goveval");
   document.getElementById("publicView").classList.toggle("hidden", mode !== "public");
   document.getElementById("m365View").classList.toggle("hidden", mode !== "m365");
+  document.getElementById("govEvalView").classList.toggle("hidden", mode !== "goveval");
   if (mode === "m365") renderM365Workbench();
+  if (mode === "goveval") renderGovEval();
+}
+
+function renderGovEval() {
+  const m = municipalities[currentKey];
+  const muniName = m.title.split("—")[0].trim();
+  document.getElementById("govEvalHeader").textContent = `${muniName} — Vendor AI & Outcome Execution Mandate`;
+  document.getElementById("govEvalSub").textContent = `Questions posed by ${muniName} leadership (${m.domain}) to evaluate autonomous agency and outcome-adapted execution.`;
+  document.getElementById("govPanelTitle").textContent = `Core Governance Questions Asked by ${muniName}`;
+}
+
+function updateGovPosture() {
+  const val = document.getElementById("govPostureSelect").value;
+  const note = document.getElementById("govPostureNote");
+  if (val === "bounded") {
+    note.textContent = "Active Guardrail: Agents act autonomously on workflow routing & drafting; dollar totals remain locked to Finance.";
+  } else if (val === "outcome") {
+    note.textContent = "Active Guardrail: Agents dynamically re-sequence permitting, grant compliance & resident updates around target delivery dates.";
+  } else {
+    note.textContent = "Active Guardrail: Every agent action carries per-instance identity, policy-gate verification & immutable SharePoint audit trail.";
+  }
+}
+
+function copyGovQuestions() {
+  const m = municipalities[currentKey];
+  const muniName = m.title.split("—")[0].trim();
+  const txt = `${muniName} Vendor Evaluation Questions:\n1. Does your municipality merely assist its constituency, or can it represent their goals through autonomous action?\n2. Is business execution built on a structured process, or can that process be adapted, with the help of AI agents, based on a constituency’s desired outcomes?`;
+  if (navigator.clipboard) navigator.clipboard.writeText(txt);
+  alert(`Copied ${muniName}'s two governance questions to clipboard.`);
+}
+
+function logGovReview() {
+  const m = municipalities[currentKey];
+  const muniName = m.title.split("—")[0].trim();
+  const posture = document.getElementById("govPostureSelect").selectedOptions[0].text;
+  auditHistory[currentKey].unshift(`<strong>[Governance Gate • Just Now]</strong> ${muniName} evaluated vendor AI autonomy & outcome-adaptation posture: <em>${posture}</em>.`);
+  switchMode("m365");
 }
 
 function renderM365Workbench() {

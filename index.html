@@ -281,6 +281,7 @@
   </div>
   <div class="town-tabs" id="townTabs">
     <button class="town-tab active" onclick="selectTown('mashpee', this)">Mashpee, MA</button>
+    <button class="town-tab" onclick="selectTown('jamestown', this)">Jamestown, RI</button>
     <button class="town-tab" onclick="selectTown('brookfield', this)">Brookfield, CT</button>
     <button class="town-tab" onclick="selectTown('granbury', this)">Granbury, TX</button>
     <button class="town-tab" onclick="selectTown('austin', this)">Austin, TX</button>
@@ -468,7 +469,7 @@
     <div class="gov-eval-panel" style="margin-top:0;">
       <div class="panel-head">
         <h2 id="govPanelTitle">Mandatory Municipal Vendor Evaluation Questions</h2>
-        <span style="font-size:12px; color:var(--muted);">Active for all 8 municipalities • Zero-Footprint &amp; Sovereign Guardrails</span>
+        <span style="font-size:12px; color:var(--muted);">Active for all 9 municipalities • Zero-Footprint &amp; Sovereign Guardrails</span>
       </div>
 
       <div class="gov-eval-grid">
@@ -555,6 +556,53 @@ const municipalities = {
       { id: "MASH-FAC-004", title: "DPW Automated Vehicle Wash Facility", category: "Municipal Facilities & Schools", dept: "Public Works (DPW)", status: "Bidding / Procurement", budget: 1000000, funding: "Capital Improvement Program (FY26-27)", pct: 25, x: 230, y: 195, location: "DPW Yard", scope: "Closed-loop wash bay to remove road salt and protect municipal heavy equipment and local groundwater.", notice: "Bid documents finalized for winter procurement." },
       { id: "MASH-IT-005", title: "Multi-Year IT Infrastructure & Lifecycle Program", category: "IT & Enterprise Systems", dept: "Information Technology", status: "Active Construction", budget: 631000, funding: "5-Year CIP Schedule ($116.6K FY27)", pct: 55, x: 285, y: 225, location: "Town Hall & Public Safety Network", scope: "Core network switching, server lifecycle refresh, cybersecurity hardening, and Munis/GIS platform modernization.", notice: "FY27 core switch and firewall upgrade phase underway." },
       { id: "MASH-SCH-006", title: "MMHS Parking Lot & Sunset Strip Roadway", category: "Roads, Sidewalks & Drainage", dept: "Public Works (DPW)", status: "Completed", budget: 655000, funding: "CIP Capital & Chapter 90 Funds", pct: 100, x: 325, y: 265, location: "Mashpee Middle-High School & Sunset Strip", scope: "Full-depth pavement reconstruction, drainage catch-basin upgrades, and ADA striping ($350K MMHS + $305K Sunset Strip).", notice: "Paving and line striping completed." }
+    ]
+  },
+
+
+  jamestown: {
+    seal: "JMT",
+    title: "Town of Jamestown, RI — Capital Projects Portal",
+    subtitle: "Conanicut Island Infrastructure, Harbor & CIP Tracker • Prototype (projects.jamestownri.gov)",
+    domain: "@jamestownri.gov",
+    headerGradient: "linear-gradient(135deg, #0b2545 0%, #134074 100%)",
+    accent: "#0284c7",
+    kpi1Label: "FY2027 Town Budget",
+    kpi1Val: "$31.45M",
+    kpi1Sub: "General Fund, School Dept. & Water/Sewer Enterprise",
+    kpi2Sub: "Financial Town Meeting Warrants, RIDOT TIP & RI Infrastructure Bank",
+    kpi3Label: "Bond Rating & Island Anchor",
+    kpi3Val: "AA+ / RIIB",
+    kpi3Sub: "Conanicut Island Coastal Resiliency & Utilities",
+    mapTitle: "Interactive Jamestown & Narragansett Bay GIS Map",
+    overlayBtn: "Toggle Village Sewer & Harbor Zone",
+    overlayLegend: "Village Sewer & Waterfront District",
+    svgBase: `
+      <rect width="520" height="480" fill="#bae6fd"/>
+      <text x="72" y="235" fill="#0369a1" font-size="10.5" font-weight="700" transform="rotate(-90 72 235)" letter-spacing="2">WEST PASSAGE</text>
+      <text x="448" y="235" fill="#0369a1" font-size="10.5" font-weight="700" transform="rotate(-90 448 235)" letter-spacing="2">EAST PASSAGE</text>
+      <!-- Conanicut Island Silhouette -->
+      <path d="M 245 30 Q 295 45 310 115 Q 320 185 335 245 Q 325 320 305 390 Q 285 445 255 455 Q 225 440 210 375 Q 195 310 185 245 Q 195 170 215 95 Z" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+      <!-- Jamestown Verrazzano & Claiborne Pell Bridges -->
+      <line x1="25" y1="220" x2="195" y2="215" stroke="#475569" stroke-width="4.5"/>
+      <text x="38" y="208" fill="#1e293b" font-size="9" font-weight="700">VERRAZZANO BRIDGE</text>
+      <line x1="330" y1="225" x2="495" y2="210" stroke="#475569" stroke-width="4.5"/>
+      <text x="365" y="206" fill="#1e293b" font-size="9" font-weight="700">PELL BRIDGE (RT-138)</text>
+      <!-- North Rd & Narragansett Ave -->
+      <line x1="255" y1="55" x2="255" y2="430" stroke="#94a3b8" stroke-width="3.5"/>
+      <text x="247" y="155" fill="#334155" font-size="9" font-weight="700" transform="rotate(-90 247 155)">North Main Rd</text>
+      <line x1="190" y1="265" x2="332" y2="265" stroke="#94a3b8" stroke-width="3.5"/>
+      <text x="208" y="257" fill="#1e293b" font-size="9" font-weight="700">NARRAGANSETT AVE</text>
+      <!-- Village Sewer & Waterfront Overlay -->
+      <polygon id="gisOverlay" points="215,235 332,235 328,315 215,315" fill="rgba(2,132,199,0.16)" stroke="#0284c7" stroke-width="3" stroke-dasharray="7,5"/>
+    `,
+    projects: [
+      { id: "JMT-WTR-001", title: "North Reservoir Dam, Spillway & Water Treatment Upgrades", category: "Water & Wastewater Utilities", dept: "Public Works & Utilities", status: "Active Construction", budget: 6850000, funding: "RI Infrastructure Bank (RIIB) Drinking Water SRF & Water Enterprise", pct: 48, x: 255, y: 145, location: "North Main Road & Municipal Water Treatment Facility", scope: "Dam spillway structural rehabilitation, raw-water intake resilience, and treatment filtration upgrades serving the island water district.", notice: "Spillway cofferdam work active; water service pressure normal across all zones." },
+      { id: "JMT-HRB-002", title: "East Ferry Seawall, Bulkhead & Coastal Resiliency", category: "Harbor & Coastal Resiliency", dept: "Harbor & Public Works", status: "Design & Permitting", budget: 4200000, funding: "RI DEM Coastal Resiliency Grant + Harbor Enterprise", pct: 35, x: 325, y: 265, location: "East Ferry Waterfront & Conanicus Avenue", scope: "Raising perimeter seawall crest elevation, replacing aging timber/steel bulkheads, and upgrading storm surge backflow valves.", notice: "CRMC coastal assent and final structural engineering review underway." },
+      { id: "JMT-FAC-003", title: "Lawn & Melrose School HVAC, Roof & Envelope Modernization", category: "Municipal Facilities & Schools", dept: "Schools & Town Facilities", status: "Active Construction", budget: 5400000, funding: "RIDE Housing Aid Reimbursement + Town Capital Bond", pct: 62, x: 235, y: 245, location: "Lawn School & Melrose School Campuses", scope: "High-efficiency heat-pump HVAC conversion, building envelope weatherization, and classroom electrical upgrades.", notice: "Phase 2 mechanical installation advancing on schedule." },
+      { id: "JMT-RD-004", title: "Narragansett Ave & Beavertail Rd Drainage & Paving", category: "Roads, Sidewalks & Drainage", dept: "Public Works (DPW)", status: "Bidding / Procurement", budget: 2150000, funding: "RIDOT TIP / Municipal Road Fund & Capital Warrant", pct: 25, x: 245, y: 345, location: "Narragansett Ave Village Core & Beavertail Rd", scope: "Full-depth pavement reclamation, porous granite curbing, ADA sidewalk ramps, and stormwater bioretention catch basins.", notice: "Bid package issued for spring mobilization ahead of summer peak traffic." },
+      { id: "JMT-PRK-005", title: "Fort Getty Pier, Pavilion & Campground Utility Upgrades", category: "Parks, Open Space & Recreation", dept: "Parks & Recreation", status: "Active Construction", budget: 1650000, funding: "Fort Getty Enterprise Fund & RI DEM Recreation Grant", pct: 55, x: 205, y: 315, location: "Fort Getty Park (West Passage)", scope: "Boat ramp and pier piling rehabilitation, modernized bathhouse/pavilion utilities, and coastal trail stabilization.", notice: "Marine piling work active; south shore walking trail remains open." },
+      { id: "JMT-IT-006", title: "Municipal Fiber Ring, SCADA & Cybersecurity Refresh", category: "IT & Enterprise Systems", dept: "Information Technology", status: "Active Construction", budget: 485000, funding: "5-Year Capital Improvement Program", pct: 70, x: 275, y: 255, location: "Town Hall, Police/Fire & Water/Sewer Pump Stations", scope: "Encrypted SCADA telemetry linking water/sewer pump stations, core firewall lifecycle refresh, and M365 Entra ID Zero-Trust hardening.", notice: "Pump station SCADA cutover and endpoint MFA rollout at 70%." }
     ]
   },
 
@@ -849,6 +897,7 @@ let currentKey = "mashpee";
 let showOverlay = true;
 const auditHistory = {
   mashpee: ["<strong>[System Sync]</strong> Loaded FY27 Mashpee CIP & Phase II Wastewater ($96.1M CWSRF) records."],
+  jamestown: ["<strong>[System Sync]</strong> Loaded FY27 Jamestown CIP, North Reservoir RIIB SRF & East Ferry Resiliency records."],
   austin: ["<strong>[System Sync]</strong> Loaded FY26–27 Austin Adopted Budget ($6.60B / $4.30B Capital) & Nov. 2026 Bond ($295M) records."],
   mcallen: ["<strong>[System Sync]</strong> Loaded FY26–27 McAllen Combined Budget ($647.00M, $0.4489 tax rate) & TIRZ #2A / CIP records."],
   mission: ["<strong>[System Sync]</strong> Loaded FY26–27 Mission Adopted Budget ($197.30M, $0.5653 tax rate) & $59.27M CIP / CDBG records."],

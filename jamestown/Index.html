@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Town of Jamestown, RI — Capital Projects &amp; M365 Portal (Illustrative Demo)</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #cbd5e1;
+    --navy: #0f2942;
+    --navy-light: #1e3a5f;
+    --accent: #0284c7;
+    --accent-soft: #e0f2fe;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --green: #15803d;
+    --green-soft: #dcfce7;
+    --purple: #6d28d9;
+    --purple-soft: #ede9fe;
+    --text: #1e293b;
+    --muted: #64748b;
+    --shadow: 0 4px 16px rgba(15, 41, 66, 0.08);
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* Municipal Portal Header */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: #fff;
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 4px solid var(--accent);
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .seal {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: #38bdf8; color: var(--navy);
+    font-weight: 800; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  }
+  .brand h1 { font-size: 19px; font-weight: 700; }
+  .brand p { font-size: 12.5px; color: #cbd5e1; }
+  .mode-switch {
+    display: flex; background: rgba(255,255,255,0.12);
+    padding: 4px; border-radius: 8px; gap: 4px;
+  }
+  .mode-btn {
+    border: none; background: transparent; color: #e2e8f0;
+    padding: 8px 14px; border-radius: 6px; font-size: 13px;
+    font-weight: 600; cursor: pointer;
+  }
+  .mode-btn.active { background: #fff; color: var(--navy); box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+
+  .container { max-width: 1360px; margin: 0 auto; padding: 20px 24px 48px; }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px; margin-bottom: 18px;
+  }
+  .kpi-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 15px 18px; box-shadow: var(--shadow);
+  }
+  .kpi-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+  .kpi-val { font-size: 23px; font-weight: 800; color: var(--navy); margin: 4px 0 2px; }
+  .kpi-sub { font-size: 12px; color: var(--muted); }
+
+  /* Toolbar */
+  .toolbar {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 12px 16px;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .toolbar input, .toolbar select {
+    padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px;
+    font-size: 13.5px; background: var(--surface-2); color: var(--text);
+  }
+  .toolbar input { flex: 1; min-width: 220px; }
+  .btn {
+    background: var(--accent); color: #fff; border: none;
+    padding: 8px 14px; border-radius: 6px; font-size: 13px;
+    font-weight: 600; cursor: pointer;
+  }
+  .btn:hover { background: #0369a1; }
+  .btn-outline {
+    background: #fff; color: var(--navy); border: 1px solid var(--border);
+    padding: 8px 14px; border-radius: 6px; font-size: 13px;
+    font-weight: 600; cursor: pointer;
+  }
+
+  /* Main Grid */
+  .main-grid {
+    display: grid; grid-template-columns: 1.05fr 1.25fr; gap: 20px; margin-bottom: 22px;
+  }
+  @media (max-width: 980px) { .main-grid { grid-template-columns: 1fr; } }
+
+  .map-panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+    display: flex; flex-direction: column;
+  }
+  .panel-head {
+    padding: 12px 16px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--surface-2);
+  }
+  .panel-head h2 { font-size: 14.5px; font-weight: 700; color: var(--navy); }
+  .map-wrap { position: relative; background: #dbeafe; flex: 1; min-height: 440px; }
+  svg#gisMap { width: 100%; height: 100%; min-height: 440px; display: block; }
+  .map-legend {
+    padding: 10px 14px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; background: var(--surface);
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+
+  .cards-wrap {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px; align-content: start;
+  }
+  .proj-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 15px; box-shadow: var(--shadow);
+    cursor: pointer; transition: transform 0.12s, border-color 0.12s;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .proj-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .badge-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .badge {
+    font-size: 10.5px; font-weight: 700; padding: 3px 8px;
+    border-radius: 999px; text-transform: uppercase;
+  }
+  .st-construction { background: var(--amber-soft); color: #92400e; }
+  .st-design { background: var(--purple-soft); color: #5b21b6; }
+  .st-complete { background: var(--green-soft); color: #166534; }
+  .st-bidding { background: var(--accent-soft); color: #075985; }
+  .cat-tag { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .proj-card h3 { font-size: 15px; color: var(--navy); margin-bottom: 5px; }
+  .proj-desc { font-size: 12.5px; color: #475569; margin-bottom: 10px; }
+  .prog-bar { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 5px 0; }
+  .prog-fill { height: 100%; }
+  .card-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 9px; border-top: 1px solid #eef2f6; font-size: 12.5px;
+  }
+  .budget-amt { font-weight: 800; color: var(--navy); font-size: 14px; }
+
+  /* Table */
+  .table-panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+  }
+  .table-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: var(--surface-2); font-weight: 700; color: var(--navy); }
+  tr:hover td { background: #f8fafc; }
+
+  /* M365 Workbench */
+  .m365-banner {
+    background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius);
+    padding: 14px 18px; margin-bottom: 18px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .m365-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; }
+  @media (max-width: 900px) { .m365-grid { grid-template-columns: 1fr; } }
+  .form-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+  }
+  .form-group { margin-bottom: 13px; }
+  .form-group label { display: block; font-size: 12.5px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 6px; font-size: 13.5px;
+  }
+  .locked-field { background: #f1f5f9; color: #475569; font-weight: 700; }
+  .audit-item {
+    padding: 10px 12px; border-left: 3px solid var(--accent);
+    background: var(--surface-2); border-radius: 0 6px 6px 0;
+    margin-bottom: 10px; font-size: 12.5px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 41, 66, 0.55);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50;
+  }
+  .modal {
+    background: #fff; border-radius: 12px; max-width: 660px; width: 100%;
+    max-height: 88vh; overflow-y: auto; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  }
+  .hidden { display: none !important; }
+
+  /* Executive Governance & Agentic Readiness Panel */
+  .gov-eval-panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    margin-top: 22px; overflow: hidden;
+  }
+  .gov-eval-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 18px;
+  }
+  @media (max-width: 900px) { .gov-eval-grid { grid-template-columns: 1fr; } }
+  .gov-q-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .gov-q-tag {
+    font-size: 11px; font-weight: 800; text-transform: uppercase;
+    color: var(--accent); letter-spacing: 0.4px; margin-bottom: 6px;
+  }
+  .gov-q-text {
+    font-size: 14.5px; font-weight: 700; color: var(--navy);
+    margin-bottom: 12px; line-height: 1.45;
+  }
+  .gov-stance-box {
+    background: #ffffff; border-left: 3px solid var(--navy);
+    padding: 10px 12px; border-radius: 0 6px 6px 0; font-size: 13px; color: #334155;
+  }
+  .gov-controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    padding: 12px 18px; background: #eff6ff; border-top: 1px solid #bfdbfe;
+  }
+
+
+  /* Unofficial Demo / Prototype Banner */
+  .demo-disclaimer-bar {
+    background: #fef3c7; color: #78350f; border-bottom: 1px solid #f59e0b;
+    padding: 8px 24px; font-size: 12.5px; font-weight: 600;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .demo-disclaimer-bar strong { color: #451a03; }
+
+  /* Non-blocking Status Toast */
+  .status-toast {
+    position: fixed; right: 20px; bottom: 20px; z-index: 80;
+    max-width: 440px; background: var(--navy); color: #ffffff;
+    border: 1px solid #38bdf8; border-left: 5px solid #38bdf8;
+    border-radius: 8px; padding: 12px 16px; font-size: 13px;
+    box-shadow: 0 12px 28px rgba(15, 41, 66, 0.28);
+  }
+  .status-toast[role="alert"] {
+    border-left-color: #f59e0b;
+  }
+
+  /* WCAG 2.1 AA Keyboard Focus Indicators */
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid #0284c7;
+    outline-offset: 2px;
+  }
+  .proj-card:focus-visible {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  tr[tabindex]:focus-visible {
+    background: #e0f2fe !important;
+  }
+  svg#gisMap g[tabindex]:focus-visible circle {
+    stroke: #0f2942;
+    stroke-width: 4;
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-disclaimer-bar" role="note" aria-label="Demo Data Notice">
+  <span><strong>DEMO PROTOTYPE:</strong> Compiled from public municipal materials for demonstration purposes; M365/Entra ID &amp; Power Automate actions run locally in-browser rather than against a live ERP or SharePoint tenant.</span>
+  <span>Not an official government portal.</span>
+</div>
+<header id="portalHeader">
+  <div class="brand">
+    <div class="seal" id="townSeal">JMT</div>
+    <div>
+      <h1 id="townTitle">Town of Jamestown, RI — Capital Projects Portal</h1>
+      <p id="townSubtitle">Conanicut Island Infrastructure, Harbor &amp; CIP Tracker • Prototype (projects.jamestownri.gov)</p>
+    </div>
+  </div>
+  <nav class="mode-switch" aria-label="Portal Views">
+    <button class="mode-btn active" id="btnPublic" onclick="switchMode('public')">Public Resident Portal</button>
+    <button class="mode-btn" id="btnM365" onclick="switchMode('m365')">M365 Dept. Head Login (Entra ID)</button>
+    <button class="mode-btn" id="btnGovEval" onclick="switchMode('goveval')">Municipal RFP &amp; Agentic Governance</button>
+  </div>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label" id="kpi1Label">Certified Annual Budget</div>
+      <div class="kpi-val" id="kpi1Val">$76.00M</div>
+      <div class="kpi-sub" id="kpi1Sub">FY2027 General Fund &amp; Enterprise Funds</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Filtered Capital Portfolio</div>
+      <div class="kpi-val" id="kpiTotal">$101.79M</div>
+      <div class="kpi-sub" id="kpi2Sub">Warrant Articles, CWSRF &amp; CPA Appropriations</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label" id="kpi3Label">Credit Rating &amp; Fiscal Anchor</div>
+      <div class="kpi-val" id="kpi3Val">AAA / CWSRF</div>
+      <div class="kpi-sub" id="kpi3Sub">Zero-Footprint Public Ledger Sync</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Visible Projects</div>
+      <div class="kpi-val" id="kpiCount">6 Projects</div>
+      <div class="kpi-sub">Synced via SharePoint Lists &amp; ArcGIS</div>
+    </div>
+  </div>
+
+  <!-- PUBLIC PORTAL VIEW -->
+  <div id="publicView">
+    <div class="toolbar">
+      <input type="text" id="searchInput" placeholder="Search projects, corridors, warrant articles, or funding..." oninput="renderAll()">
+      <select id="catFilter" onchange="renderAll()"></select>
+      <select id="statusFilter" onchange="renderAll()">
+        <option value="ALL">All Statuses</option>
+        <option value="Active Construction">Active Construction</option>
+        <option value="Design & Permitting">Design &amp; Permitting</option>
+        <option value="Bidding / Procurement">Bidding / Procurement</option>
+        <option value="Completed">Completed</option>
+      </select>
+      <button class="btn-outline" id="overlayToggleBtn" onclick="toggleOverlay()">Toggle GIS Corridor Overlay</button>
+      <button class="btn" onclick="exportCSV()">Export CIP CSV</button>
+    </div>
+
+    <div class="main-grid">
+      <div class="map-panel">
+        <div class="panel-head">
+          <h2 id="mapTitle">Interactive Municipal GIS Project Map</h2>
+          <span style="font-size:12px; color:var(--muted);">Click any pin to inspect</span>
+        </div>
+        <div class="map-wrap">
+          <svg id="gisMap" viewBox="0 0 520 480" role="img" aria-label="Interactive municipal capital projects map" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="map-legend">
+          <div class="leg-item"><span class="dot" style="background:#d97706;"></span> Active Construction</div>
+          <div class="leg-item"><span class="dot" style="background:#6d28d9;"></span> Design &amp; Permitting</div>
+          <div class="leg-item"><span class="dot" style="background:#0284c7;"></span> Bidding</div>
+          <div class="leg-item"><span class="dot" style="background:#15803d;"></span> Completed</div>
+          <div class="leg-item"><span style="border-bottom:3px dashed #0284c7; width:18px; display:inline-block;"></span> <span id="overlayLegendLabel">Priority Corridor / District</span></div>
+        </div>
+      </div>
+
+      <div class="cards-wrap" id="cardsContainer"></div>
+    </div>
+
+    <div class="table-panel">
+      <div class="panel-head">
+        <h2>Consolidated Capital Improvement Program (CIP) Ledger</h2>
+        <span style="font-size:12px; color:var(--muted);">Authorized figures locked to Finance / Accounting</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Project ID</th>
+              <th>Project Title</th>
+              <th>Lead Department</th>
+              <th>Status</th>
+              <th>Authorized Budget</th>
+              <th>Primary Funding Source</th>
+              <th>Completion</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- M365 DEPT HEAD WORKBENCH -->
+  <div id="m365View" class="hidden">
+    <div class="m365-banner">
+      <div>
+        <strong style="color:var(--navy); font-size:15px;">Microsoft 365 Entra ID SSO — Department Head Workbench</strong>
+        <p style="font-size:13px; color:#334155;">Row-level security restricts edits to each department's assigned projects. Voted dollar totals remain locked to Finance.</p>
+      </div>
+      <div>
+        <label id="ssoLabel" style="font-size:12px; font-weight:700; color:var(--navy); display:block; margin-bottom:4px;">Simulate Signed-In Municipal User:</label>
+        <select id="ssoUserSelect" onchange="renderM365Workbench()" style="padding:8px 12px; border-radius:6px; border:1px solid #93c5fd; font-weight:600;"></select>
+      </div>
+    </div>
+
+    <div class="m365-grid">
+      <div class="form-card">
+        <h3 style="color:var(--navy); margin-bottom:14px;">Update Assigned Capital Project (SharePoint List Write)</h3>
+        <div class="form-group">
+          <label>Select Authorized Project</label>
+          <select id="m365ProjSelect" onchange="loadProjectIntoForm()"></select>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label>Authorized Budget (Finance Locked)</label>
+            <input type="text" id="m365Budget" class="locked-field" readonly>
+          </div>
+          <div class="form-group">
+            <label>Funding Source (Finance Locked)</label>
+            <input type="text" id="m365Funding" class="locked-field" readonly>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label>Project Phase / Status</label>
+            <select id="m365Status">
+              <option value="Design & Permitting">Design &amp; Permitting</option>
+              <option value="Bidding / Procurement">Bidding / Procurement</option>
+              <option value="Active Construction">Active Construction</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Completion Percentage (%)</label>
+            <input type="number" id="m365Pct" min="0" max="100">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Public Construction / Detour / Milestone Notice</label>
+          <textarea id="m365Notice" rows="3" maxlength="280" aria-describedby="noticeCounter"></textarea>
+          <div id="noticeCounter" style="font-size:11.5px; color:var(--muted); margin-top:4px;">0 / 280 characters</div>
+        </div>
+        <button class="btn" onclick="saveM365Update()">Publish Update via Power Automate</button>
+      </div>
+
+      <div class="form-card">
+        <h3 style="color:var(--navy); margin-bottom:12px;">SharePoint Version History &amp; Power Automate Log</h3>
+        <div id="auditLog" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MUNICIPAL RFP & AGENTIC GOVERNANCE VIEW -->
+  <div id="govEvalView" class="hidden">
+    <div class="m365-banner" style="background:#f0f9ff; border-color:#bae6fd;">
+      <div>
+        <strong style="color:var(--navy); font-size:15px;" id="govEvalHeader">Municipal Procurement &amp; AI Governance Mandate</strong>
+        <p style="font-size:13px; color:#334155;" id="govEvalSub">Mandatory vendor evaluation criteria required before deploying AI agents across municipal capital &amp; resident workflows.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-outline" onclick="copyGovQuestions()">Copy RFP Questions</button>
+        <button class="btn" onclick="logGovReview()">Log Municipal Governance Review</button>
+      </div>
+    </div>
+
+    <div class="gov-eval-panel" style="margin-top:0;">
+      <div class="panel-head">
+        <h2 id="govPanelTitle">Mandatory Municipal Vendor Evaluation Questions</h2>
+        <span style="font-size:12px; color:var(--muted);">Town of Jamestown, RI • Zero-Footprint &amp; Sovereign Guardrails</span>
+      </div>
+
+      <div class="gov-eval-grid">
+        <div class="gov-q-card">
+          <div>
+            <div class="gov-q-tag">Mandate 01 • Autonomous Agency vs. Passive Assistance</div>
+            <div class="gov-q-text">“Does your municipality merely assist its constituency, or can it represent their goals through autonomous action?”</div>
+          </div>
+          <div class="gov-stance-box" id="govAnswer1">
+            <strong>Municipal Operational Requirement:</strong> Passive copilots that only draft text leave staff with manual backlog. Our architecture deploys bounded, goal-oriented AI agents inside the municipality’s own M365/Entra ID tenant—executing multi-step workflows (triaging field notices, validating CIP milestones, preparing council packets) under distinct per-agent identity, least-privilege RBAC, and immutable audit logs.
+          </div>
+        </div>
+
+        <div class="gov-q-card">
+          <div>
+            <div class="gov-q-tag">Mandate 02 • Rigid Process vs. Outcome-Adapted Execution</div>
+            <div class="gov-q-text">“Is business execution built on a structured process, or can that process be adapted, with the help of AI agents, based on a constituency’s desired outcomes?”</div>
+          </div>
+          <div class="gov-stance-box" id="govAnswer2">
+            <strong>Municipal Operational Requirement:</strong> Statutory financial controls (authorized appropriations, bond ordinances, and Finance locks) remain strictly deterministic, while operational execution dynamically adapts around the municipality’s target outcomes—accelerating grant drawdowns, flood-mitigation readiness, or resident transparency without forcing departments into rigid one-size-fits-all software templates.
+          </div>
+        </div>
+      </div>
+
+      <div class="gov-controls">
+        <label style="font-size:12.5px; font-weight:700; color:var(--navy);">Simulate Municipal Executive Posture:</label>
+        <select id="govPostureSelect" onchange="updateGovPosture()" style="padding:7px 11px; border-radius:6px; border:1px solid #93c5fd; font-size:13px; font-weight:600;">
+          <option value="bounded">Accountable Autonomy (Human-on-the-Loop + Hard Finance Locks)</option>
+          <option value="outcome">Outcome-Driven Orchestration (Dynamic Multi-Agent CIP &amp; Grant Execution)</option>
+          <option value="audit">Strict Statutory Audit Mode (NIST Identity + Pre-Commit Human Sign-Off)</option>
+        </select>
+        <span id="govPostureNote" style="font-size:12.5px; color:#1e3a5f; font-weight:600;">Active Guardrail: Agents act autonomously on workflow routing &amp; drafting; dollar totals remain locked to Finance.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="statusToast" class="status-toast hidden" role="status" aria-live="polite"></div>
+
+<!-- Project Detail Modal -->
+<div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeModal()">
+  <div class="modal" id="modalContent" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1"></div>
+</div>
+
+<script>
+const municipalities = {
+  jamestown: {
+    seal: "JMT",
+    title: "Town of Jamestown, RI — Capital Projects Portal",
+    subtitle: "Conanicut Island Infrastructure, Harbor & CIP Tracker • Prototype (projects.jamestownri.gov)",
+    domain: "@jamestownri.gov",
+    headerGradient: "linear-gradient(135deg, #0b2545 0%, #134074 100%)",
+    accent: "#0284c7",
+    kpi1Label: "FY2027 Town Budget",
+    kpi1Val: "$31.45M",
+    kpi1Sub: "General Fund, School Dept. & Water/Sewer Enterprise",
+    kpi2Sub: "Financial Town Meeting Warrants, RIDOT TIP & RI Infrastructure Bank",
+    kpi3Label: "Bond Rating & Island Anchor",
+    kpi3Val: "AA+ / RIIB",
+    kpi3Sub: "Conanicut Island Coastal Resiliency & Utilities",
+    mapTitle: "Interactive Jamestown & Narragansett Bay GIS Map",
+    overlayBtn: "Toggle Village Sewer & Harbor Zone",
+    overlayLegend: "Village Sewer & Waterfront District",
+    svgBase: `
+      <rect width="520" height="480" fill="#bae6fd"/>
+      <text x="72" y="235" fill="#0369a1" font-size="10.5" font-weight="700" transform="rotate(-90 72 235)" letter-spacing="2">WEST PASSAGE</text>
+      <text x="448" y="235" fill="#0369a1" font-size="10.5" font-weight="700" transform="rotate(-90 448 235)" letter-spacing="2">EAST PASSAGE</text>
+      <!-- Conanicut Island Silhouette -->
+      <path d="M 245 30 Q 295 45 310 115 Q 320 185 335 245 Q 325 320 305 390 Q 285 445 255 455 Q 225 440 210 375 Q 195 310 185 245 Q 195 170 215 95 Z" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+      <!-- Jamestown Verrazzano & Claiborne Pell Bridges -->
+      <line x1="25" y1="220" x2="195" y2="215" stroke="#475569" stroke-width="4.5"/>
+      <text x="38" y="208" fill="#1e293b" font-size="9" font-weight="700">VERRAZZANO BRIDGE</text>
+      <line x1="330" y1="225" x2="495" y2="210" stroke="#475569" stroke-width="4.5"/>
+      <text x="365" y="206" fill="#1e293b" font-size="9" font-weight="700">PELL BRIDGE (RT-138)</text>
+      <!-- North Rd & Narragansett Ave -->
+      <line x1="255" y1="55" x2="255" y2="430" stroke="#94a3b8" stroke-width="3.5"/>
+      <text x="247" y="155" fill="#334155" font-size="9" font-weight="700" transform="rotate(-90 247 155)">North Main Rd</text>
+      <line x1="190" y1="265" x2="332" y2="265" stroke="#94a3b8" stroke-width="3.5"/>
+      <text x="208" y="257" fill="#1e293b" font-size="9" font-weight="700">NARRAGANSETT AVE</text>
+      <!-- Village Sewer & Waterfront Overlay -->
+      <polygon id="gisOverlay" points="215,235 332,235 328,315 215,315" fill="rgba(2,132,199,0.16)" stroke="#0284c7" stroke-width="3" stroke-dasharray="7,5"/>
+    `,
+    projects: [
+      { id: "JMT-WTR-001", title: "North Reservoir Dam, Spillway & Water Treatment Upgrades", category: "Water & Wastewater Utilities", dept: "Public Works & Utilities", status: "Active Construction", budget: 6850000, funding: "RI Infrastructure Bank (RIIB) Drinking Water SRF & Water Enterprise", pct: 48, x: 255, y: 145, location: "North Main Road & Municipal Water Treatment Facility", scope: "Dam spillway structural rehabilitation, raw-water intake resilience, and treatment filtration upgrades serving the island water district.", notice: "Spillway cofferdam work active; water service pressure normal across all zones." },
+      { id: "JMT-HRB-002", title: "East Ferry Seawall, Bulkhead & Coastal Resiliency", category: "Harbor & Coastal Resiliency", dept: "Harbor & Public Works", status: "Design & Permitting", budget: 4200000, funding: "RI DEM Coastal Resiliency Grant + Harbor Enterprise", pct: 35, x: 325, y: 265, location: "East Ferry Waterfront & Conanicus Avenue", scope: "Raising perimeter seawall crest elevation, replacing aging timber/steel bulkheads, and upgrading storm surge backflow valves.", notice: "CRMC coastal assent and final structural engineering review underway." },
+      { id: "JMT-FAC-003", title: "Lawn & Melrose School HVAC, Roof & Envelope Modernization", category: "Municipal Facilities & Schools", dept: "Schools & Town Facilities", status: "Active Construction", budget: 5400000, funding: "RIDE Housing Aid Reimbursement + Town Capital Bond", pct: 62, x: 235, y: 245, location: "Lawn School & Melrose School Campuses", scope: "High-efficiency heat-pump HVAC conversion, building envelope weatherization, and classroom electrical upgrades.", notice: "Phase 2 mechanical installation advancing on schedule." },
+      { id: "JMT-RD-004", title: "Narragansett Ave & Beavertail Rd Drainage & Paving", category: "Roads, Sidewalks & Drainage", dept: "Public Works (DPW)", status: "Bidding / Procurement", budget: 2150000, funding: "RIDOT TIP / Municipal Road Fund & Capital Warrant", pct: 25, x: 245, y: 345, location: "Narragansett Ave Village Core & Beavertail Rd", scope: "Full-depth pavement reclamation, porous granite curbing, ADA sidewalk ramps, and stormwater bioretention catch basins.", notice: "Bid package issued for spring mobilization ahead of summer peak traffic." },
+      { id: "JMT-PRK-005", title: "Fort Getty Pier, Pavilion & Campground Utility Upgrades", category: "Parks, Open Space & Recreation", dept: "Parks & Recreation", status: "Active Construction", budget: 1650000, funding: "Fort Getty Enterprise Fund & RI DEM Recreation Grant", pct: 55, x: 205, y: 315, location: "Fort Getty Park (West Passage)", scope: "Boat ramp and pier piling rehabilitation, modernized bathhouse/pavilion utilities, and coastal trail stabilization.", notice: "Marine piling work active; south shore walking trail remains open." },
+      { id: "JMT-IT-006", title: "Municipal Fiber Ring, SCADA & Cybersecurity Refresh", category: "IT & Enterprise Systems", dept: "Information Technology", status: "Active Construction", budget: 485000, funding: "5-Year Capital Improvement Program", pct: 70, x: 275, y: 255, location: "Town Hall, Police/Fire & Water/Sewer Pump Stations", scope: "Encrypted SCADA telemetry linking water/sewer pump stations, core firewall lifecycle refresh, and M365 Entra ID Zero-Trust hardening.", notice: "Pump station SCADA cutover and endpoint MFA rollout at 70%." }
+    ]
+  }
+};
+
+let currentKey = "jamestown";
+let showOverlay = true;
+const auditHistory = {
+  jamestown: ["<strong>[System Sync]</strong> Loaded FY27 Jamestown CIP, North Reservoir RIIB SRF & East Ferry Resiliency records."]
+};
+
+let lastTriggerEl = null;
+let toastTimer = null;
+
+function showToast(msg, isAlert = false) {
+  const el = document.getElementById("statusToast");
+  if (!el) return;
+  el.textContent = msg;
+  el.setAttribute("role", isAlert ? "alert" : "status");
+  el.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.classList.add("hidden");
+  }, 4500);
+}
+
+function fmtMoney(n) {
+  const abs = Math.abs(n);
+  const sign = n < 0 ? "-" : "";
+  if (abs >= 1e9) return sign + "$" + (abs / 1e9).toFixed(2) + "B";
+  if (abs >= 1e6) return sign + "$" + (abs / 1e6).toFixed(2) + "M";
+  return sign + "$" + abs.toLocaleString();
+}
+
+function statusClass(st) {
+  if (st === "Active Construction") return "st-construction";
+  if (st === "Design & Permitting") return "st-design";
+  if (st === "Completed") return "st-complete";
+  return "st-bidding";
+}
+
+function statusColor(st) {
+  if (st === "Active Construction") return "#d97706";
+  if (st === "Design & Permitting") return "#6d28d9";
+  if (st === "Completed") return "#15803d";
+  return "#0284c7";
+}
+
+function syncOverlayUI() {
+  const m = municipalities[currentKey];
+  const ov = document.getElementById("gisOverlay");
+  if (ov) ov.style.opacity = showOverlay ? "1" : "0";
+  const btn = document.getElementById("overlayToggleBtn");
+  if (btn) {
+    btn.setAttribute("aria-pressed", String(showOverlay));
+    btn.textContent = `${m.overlayBtn}: ${showOverlay ? "ON" : "OFF"}`;
+  }
+}
+
+function selectTown(key, btn) {
+  currentKey = key;
+  document.querySelectorAll(".town-tab").forEach(t => {
+    const active = btn ? (t === btn) : (t.textContent.toLowerCase().includes(key));
+    t.classList.toggle("active", active);
+    t.setAttribute("aria-pressed", String(active));
+  });
+  const m = municipalities[key];
+
+  document.getElementById("portalHeader").style.background = m.headerGradient;
+  document.getElementById("townSeal").textContent = m.seal;
+  document.getElementById("townTitle").textContent = m.title;
+  document.getElementById("townSubtitle").textContent = m.subtitle;
+  document.getElementById("kpi1Label").textContent = m.kpi1Label;
+  document.getElementById("kpi1Val").textContent = m.kpi1Val;
+  document.getElementById("kpi1Sub").textContent = m.kpi1Sub;
+  document.getElementById("kpi2Sub").textContent = m.kpi2Sub;
+  document.getElementById("kpi3Label").textContent = m.kpi3Label;
+  document.getElementById("kpi3Val").textContent = m.kpi3Val;
+  document.getElementById("kpi3Sub").textContent = m.kpi3Sub;
+  document.getElementById("mapTitle").textContent = m.mapTitle;
+  document.getElementById("overlayLegendLabel").textContent = m.overlayLegend;
+  document.getElementById("ssoLabel").textContent = `Simulate Signed-In ${m.domain} User:`;
+
+  const cats = [...new Set(m.projects.map(p => p.category))];
+  const catSel = document.getElementById("catFilter");
+  catSel.innerHTML = `<option value="ALL">All Categories</option>` + cats.map(c => `<option value="${c}">${c}</option>`).join("");
+  document.getElementById("statusFilter").value = "ALL";
+  document.getElementById("searchInput").value = "";
+
+  const depts = [...new Set(m.projects.map(p => p.dept))];
+  const ssoSel = document.getElementById("ssoUserSelect");
+  ssoSel.innerHTML = depts.map(d => `<option value="${d}">${d} Dept. Head (Scoped)</option>`).join("") +
+    `<option value="ALL">Finance Director / Controller Admin (All Projects)</option>`;
+
+  showOverlay = true;
+  syncOverlayUI();
+  renderAll();
+  renderM365Workbench();
+  renderGovEval();
+}
+
+function getFiltered() {
+  const m = municipalities[currentKey];
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const cat = document.getElementById("catFilter").value;
+  const st = document.getElementById("statusFilter").value;
+  return m.projects.filter(p => {
+    const matchQ = !q || [p.title, p.location, p.funding, p.id, p.dept, p.category, p.scope, p.notice]
+      .some(field => String(field || "").toLowerCase().includes(q));
+    const matchCat = cat === "ALL" || p.category === cat;
+    const matchSt = st === "ALL" || p.status === st;
+    return matchQ && matchCat && matchSt;
+  });
+}
+
+function renderAll() {
+  const m = municipalities[currentKey];
+  const list = getFiltered();
+  const total = list.reduce((acc, p) => acc + p.budget, 0);
+  document.getElementById("kpiTotal").textContent = fmtMoney(total);
+  document.getElementById("kpiCount").textContent = list.length + (list.length === 1 ? " Project" : " Projects");
+
+  const svg = document.getElementById("gisMap");
+  svg.innerHTML = m.svgBase + `<g id="mapPins"></g>`;
+  syncOverlayUI();
+
+  const pinsG = document.getElementById("mapPins");
+  list.forEach((p, idx) => {
+    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    g.style.cursor = "pointer";
+    g.setAttribute("role", "button");
+    g.setAttribute("tabindex", "0");
+    g.setAttribute("aria-label", `Inspect project ${idx + 1}: ${p.title}, ${p.status}, ${fmtMoney(p.budget)}`);
+    const triggerPin = (ev) => openModal(p.id, ev.currentTarget);
+    g.addEventListener("click", triggerPin);
+    g.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        openModal(p.id, ev.currentTarget);
+      }
+    });
+    g.innerHTML = `
+      <circle cx="${p.x}" cy="${p.y}" r="12" fill="${statusColor(p.status)}" stroke="#ffffff" stroke-width="2.5"/>
+      <text x="${p.x}" y="${p.y + 4}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">${idx + 1}</text>
+    `;
+    pinsG.appendChild(g);
+  });
+
+  document.getElementById("cardsContainer").innerHTML = list.map((p, idx) => `
+    <div class="proj-card" role="button" tabindex="0" aria-label="Open details for ${p.title}" onclick="openModal('${p.id}', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('${p.id}',this);}">
+      <div>
+        <div class="badge-row">
+          <span class="badge ${statusClass(p.status)}">${p.status}</span>
+          <span class="cat-tag">#${idx + 1} • ${p.id}</span>
+        </div>
+        <h3>${p.title}</h3>
+        <p class="proj-desc">${p.location}</p>
+      </div>
+      <div>
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted);">
+          <span>Progress</span><strong>${p.pct}%</strong>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" style="width:${p.pct}%; background:${statusColor(p.status)};"></div></div>
+        <div class="card-foot">
+          <span class="budget-amt">${fmtMoney(p.budget)}</span>
+          <span style="color:var(--accent); font-weight:600;">Details →</span>
+        </div>
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("ledgerBody").innerHTML = list.map(p => `
+    <tr style="cursor:pointer;" tabindex="0" aria-label="Inspect ${p.id} ${p.title}" onclick="openModal('${p.id}', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('${p.id}',this);}">
+      <td><strong>${p.id}</strong></td>
+      <td>${p.title}</td>
+      <td>${p.dept}</td>
+      <td><span class="badge ${statusClass(p.status)}">${p.status}</span></td>
+      <td><strong>${fmtMoney(p.budget)}</strong></td>
+      <td>${p.funding}</td>
+      <td>${p.pct}%</td>
+    </tr>
+  `).join("");
+}
+
+function toggleOverlay() {
+  showOverlay = !showOverlay;
+  syncOverlayUI();
+}
+
+function openModal(id, triggerEl) {
+  const p = municipalities[currentKey].projects.find(x => x.id === id);
+  if (!p) return;
+  lastTriggerEl = triggerEl || document.activeElement;
+  const modalBox = document.getElementById("modalContent");
+  modalBox.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:start; gap:12px; margin-bottom:12px;">
+      <div>
+        <span class="badge ${statusClass(p.status)}">${p.status}</span>
+        <span style="font-size:12px; color:var(--muted); margin-left:8px;">${p.id} • ${p.category}</span>
+        <h2 id="modalTitle" style="color:var(--navy); margin-top:6px;">${p.title}</h2>
+      </div>
+      <button type="button" class="btn-outline" id="closeModalBtn" onclick="closeModal()">Close ✕</button>
+    </div>
+    <p style="font-size:13.5px; color:#334155; margin-bottom:12px;"><strong>Location:</strong> ${p.location}</p>
+    <p style="font-size:14px; margin-bottom:14px;">${p.scope}</p>
+    <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:12px; margin-bottom:14px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:13px;">
+        <div><strong>Authorized Budget:</strong> ${fmtMoney(p.budget)} ($${p.budget.toLocaleString()})</div>
+        <div><strong>Lead Department:</strong> ${p.dept}</div>
+        <div><strong>Funding Source:</strong> ${p.funding}</div>
+        <div><strong>Completion:</strong> ${p.pct}%</div>
+      </div>
+    </div>
+    <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:11px; font-size:13px;">
+      <strong>Latest Department Field Notice:</strong> ${p.notice}
+    </div>
+  `;
+  document.getElementById("detailModal").style.display = "flex";
+  document.getElementById("closeModalBtn").focus();
+}
+
+function closeModal() {
+  document.getElementById("detailModal").style.display = "none";
+  if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+    lastTriggerEl.focus();
+    lastTriggerEl = null;
+  }
+}
+
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape") {
+    const backdrop = document.getElementById("detailModal");
+    if (backdrop && backdrop.style.display === "flex") {
+      ev.preventDefault();
+      closeModal();
+    }
+  }
+});
+
+function switchMode(mode) {
+  document.getElementById("btnPublic").classList.toggle("active", mode === "public");
+  document.getElementById("btnM365").classList.toggle("active", mode === "m365");
+  document.getElementById("btnGovEval").classList.toggle("active", mode === "goveval");
+  document.getElementById("publicView").classList.toggle("hidden", mode !== "public");
+  document.getElementById("m365View").classList.toggle("hidden", mode !== "m365");
+  document.getElementById("govEvalView").classList.toggle("hidden", mode !== "goveval");
+  if (mode === "m365") renderM365Workbench();
+  if (mode === "goveval") renderGovEval();
+}
+
+function renderGovEval() {
+  const m = municipalities[currentKey];
+  const muniName = m.title.split("—")[0].trim();
+  document.getElementById("govEvalHeader").textContent = `${muniName} — Vendor AI & Outcome Execution Mandate`;
+  document.getElementById("govEvalSub").textContent = `Questions posed by ${muniName} leadership (${m.domain}) to evaluate autonomous agency and outcome-adapted execution.`;
+  document.getElementById("govPanelTitle").textContent = `Core Governance Questions Asked by ${muniName}`;
+}
+
+function updateGovPosture() {
+  const val = document.getElementById("govPostureSelect").value;
+  const note = document.getElementById("govPostureNote");
+  if (val === "bounded") {
+    note.textContent = "Active Guardrail: Agents act autonomously on workflow routing & drafting; dollar totals remain locked to Finance.";
+  } else if (val === "outcome") {
+    note.textContent = "Active Guardrail: Agents dynamically re-sequence permitting, grant compliance & resident updates around target delivery dates.";
+  } else {
+    note.textContent = "Active Guardrail: Every agent action carries per-instance identity, policy-gate verification & immutable SharePoint audit trail.";
+  }
+}
+
+async function copyGovQuestions() {
+  const m = municipalities[currentKey];
+  const muniName = m.title.split("—")[0].trim();
+  const txt = `${muniName} Vendor Evaluation Questions:\n1. Does your municipality merely assist its constituency, or can it represent their goals through autonomous action?\n2. Is business execution built on a structured process, or can that process be adapted, with the help of AI agents, based on a constituency’s desired outcomes?`;
+  if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+    showToast("Clipboard API unavailable in this browser context; copy questions manually.", true);
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(txt);
+    showToast(`Copied ${muniName} governance questions to clipboard.`);
+  } catch (err) {
+    showToast("Clipboard write was blocked by browser permissions.", true);
+  }
+}
+
+function logGovReview() {
+  const m = municipalities[currentKey];
+  const muniName = m.title.split("—")[0].trim();
+  const posture = document.getElementById("govPostureSelect").selectedOptions[0].text;
+  auditHistory[currentKey].unshift(`<strong>[Local Demo Log • Just Now]</strong> ${muniName} governance posture simulated in browser: <em>${posture}</em>.`);
+  switchMode("m365");
+  showToast(`Logged governance simulation in local session log and switched to M365 Workbench.`);
+}
+
+function updateNoticeCounter() {
+  const ta = document.getElementById("m365Notice");
+  const counter = document.getElementById("noticeCounter");
+  if (ta && counter) {
+    counter.textContent = `${ta.value.length} / ${ta.maxLength || 280} characters`;
+  }
+}
+
+function renderM365Workbench() {
+  const m = municipalities[currentKey];
+  const role = document.getElementById("ssoUserSelect").value;
+  const allowed = role === "ALL" ? m.projects : m.projects.filter(p => p.dept === role);
+  const sel = document.getElementById("m365ProjSelect");
+  sel.innerHTML = allowed.map(p => `<option value="${p.id}">${p.id} — ${p.title}</option>`).join("");
+  document.getElementById("auditLog").innerHTML = auditHistory[currentKey].map(item => `<div class="audit-item">${item}</div>`).join("");
+  loadProjectIntoForm();
+}
+
+function loadProjectIntoForm() {
+  const id = document.getElementById("m365ProjSelect").value;
+  const p = municipalities[currentKey].projects.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById("m365Budget").value = "$" + p.budget.toLocaleString();
+  document.getElementById("m365Funding").value = p.funding;
+  document.getElementById("m365Status").value = p.status;
+  document.getElementById("m365Pct").value = p.pct;
+  document.getElementById("m365Notice").value = p.notice;
+  updateNoticeCounter();
+}
+
+function saveM365Update() {
+  const id = document.getElementById("m365ProjSelect").value;
+  const p = municipalities[currentKey].projects.find(x => x.id === id);
+  if (!p) return;
+  let nextStatus = document.getElementById("m365Status").value;
+  let nextPct = Math.max(0, Math.min(100, Math.trunc(Number(document.getElementById("m365Pct").value || 0))));
+  const nextNotice = document.getElementById("m365Notice").value.trim().slice(0, 280);
+
+  if (nextStatus === "Completed" && nextPct < 100) {
+    nextPct = 100;
+    showToast("Completion adjusted to 100% to match Completed status (in-memory demo state only).", true);
+  } else if (nextStatus !== "Completed" && nextPct === 100) {
+    nextPct = 95;
+    showToast("Completion capped at 95% while status is not Completed (in-memory demo state only).", true);
+  } else {
+    showToast("Updated in-memory demo state only — no SharePoint List or Power Automate flow was called.");
+  }
+
+  p.status = nextStatus;
+  p.pct = nextPct;
+  p.notice = nextNotice;
+  const roleLabel = document.getElementById("ssoUserSelect").selectedOptions[0].text.split("(")[0].trim();
+  auditHistory[currentKey].unshift(`<strong>[Local Demo Only • ${roleLabel}]</strong> Simulated update to <em>${p.title}</em> (${p.status}, ${p.pct}%): "${p.notice}"`);
+  renderM365Workbench();
+  renderAll();
+}
+
+function csvCell(val) {
+  const s = String(val ?? "").replace(/[\u2013\u2014]/g, "-");
+  return `"${s.replace(/"/g, '""')}"`;
+}
+
+function exportCSV() {
+  const rows = [["Project ID", "Title", "Category", "Department", "Status", "Authorized Budget", "Funding Source", "Completion %"]];
+  getFiltered().forEach(p => {
+    rows.push([
+      csvCell(p.id),
+      csvCell(p.title),
+      csvCell(p.category),
+      csvCell(p.dept),
+      csvCell(p.status),
+      csvCell(p.budget),
+      csvCell(p.funding),
+      csvCell(p.pct)
+    ]);
+  });
+  const csvBody = rows.map(r => r.join(",")).join("\r\n");
+  const blob = new Blob(["\uFEFF" + csvBody], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${currentKey.toUpperCase()}_Capital_Projects.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast("Exported filtered CSV with UTF-8 BOM and RFC-4180 quoting.");
+}
+
+document.addEventListener("input", (ev) => {
+  if (ev.target && ev.target.id === "m365Notice") updateNoticeCounter();
+});
+
+selectTown("jamestown", null);
+</script>
+</body>
+</html>

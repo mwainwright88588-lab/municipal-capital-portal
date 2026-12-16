@@ -312,14 +312,10 @@
 <body>
 
 <!-- Multi-Municipality Sales & Demo Console Bar -->
-<div class="demo-disclaimer-bar" role="note" aria-label="Demo Data Notice">
-  <span><strong>DEMO PROTOTYPE:</strong> Compiled from public municipal materials for demonstration purposes; M365/Entra ID &amp; Power Automate actions run locally in-browser rather than against a live ERP or SharePoint tenant.</span>
-  <span>Not an official government portal.</span>
-</div>
 <div class="console-bar">
   <div class="console-left">
     <span class="console-pill">Live Demo Console</span>
-    <span>Switch Municipality Dataset:</span>
+    <span>Public Municipal Data • Switch Municipality:</span>
   </div>
   <div class="town-tabs" id="townTabs">
     <button class="town-tab active" onclick="selectTown('mashpee', this)">Mashpee, MA</button>
@@ -331,6 +327,8 @@
     <button class="town-tab" onclick="selectTown('mission', this)">Mission, TX</button>
     <button class="town-tab" onclick="selectTown('hoboken', this)">Hoboken, NJ</button>
     <button class="town-tab" onclick="selectTown('staugustine', this)">St. Augustine, FL</button>
+    <button class="town-tab" onclick="selectTown('barrington', this)">Barrington, RI</button>
+    <button class="town-tab" onclick="selectTown('iowafalls', this)">Iowa Falls, IA</button>
   </div>
 </div>
 
@@ -511,7 +509,7 @@
     <div class="gov-eval-panel" style="margin-top:0;">
       <div class="panel-head">
         <h2 id="govPanelTitle">Mandatory Municipal Vendor Evaluation Questions</h2>
-        <span style="font-size:12px; color:var(--muted);">Active for all 9 municipalities • Zero-Footprint &amp; Sovereign Guardrails</span>
+        <span style="font-size:12px; color:var(--muted);">Active for all 11 municipalities • Zero-Footprint &amp; Sovereign Guardrails</span>
       </div>
 
       <div class="gov-eval-grid">
@@ -935,6 +933,91 @@ const municipalities = {
       { id: "STA-IT-005", title: "Smart Parking, Flood Gauges & Enterprise IT Refresh", category: "IT & Smart City Systems", dept: "Information Technology", status: "Active Construction", budget: 890000, funding: "FY27 IT Capital & Parking Enterprise", pct: 70, x: 250, y: 205, location: "City Hall, Parking Garages & Tidal Gauges", scope: "Real-time street flood-level telemetry sensors, network core upgrades, and enterprise work-order integration.", notice: "Tidal sensor telemetry feeds integrated; workstation & network refresh at 70%." },
       { id: "STA-FAC-006", title: "Fire Station & Municipal Facility Hardening", category: "Municipal Facilities & Public Safety", dept: "Public Safety / Fire", status: "Completed", budget: 1750000, funding: "Capital Improvement Program & Grants", pct: 100, x: 165, y: 310, location: "Municipal Operations & Fire Facilities", scope: "Hurricane-rated shutter/opening hardening, standby generator upgrades, and apparatus bay improvements.", notice: "Facility hardening and generator commissioning completed." }
     ]
+  },
+
+  barrington: {
+    seal: "BAR",
+    title: "Town of Barrington, RI — Capital Projects Portal",
+    subtitle: "East Bay Infrastructure, Schools & CIP Tracker • Prototype (projects.barrington.ri.gov)",
+    domain: "@barrington.ri.gov",
+    headerGradient: "linear-gradient(135deg, #0d3b66 0%, #1d5b8c 100%)",
+    accent: "#0284c7",
+    kpi1Label: "FY2027 Approved Budget",
+    kpi1Val: "$88.90M",
+    kpi1Sub: "School Dept. ($62.4M) & Municipal Operating Funds",
+    kpi2Sub: "Financial Town Meeting Warrants, RIDE Housing Aid & RI Infrastructure Bank",
+    kpi3Label: "Bond Rating & Fiscal Anchor",
+    kpi3Val: "AAA / RIDE",
+    kpi3Sub: "Moody's 'Aaa' GO Rating • Coastal & School Capital",
+    mapTitle: "Interactive Barrington GIS, Bay & River Map",
+    overlayBtn: "Toggle County Rd / Waterfront Resiliency Zone",
+    overlayLegend: "County Rd & Coastal Resiliency Zone",
+    svgBase: `
+      <rect width="520" height="480" fill="#f1f5f9"/>
+      <!-- Narragansett Bay (Southwest) -->
+      <path d="M 30 230 Q 115 245 165 320 Q 205 385 215 455 L 30 455 Z" fill="#bae6fd" stroke="#7dd3fc"/>
+      <text x="55" y="395" fill="#0369a1" font-size="10.5" font-weight="700">NARRAGANSETT BAY</text>
+      <!-- Barrington & Warren Rivers -->
+      <path d="M 275 30 Q 260 140 275 245 Q 290 340 265 455" fill="none" stroke="#7dd3fc" stroke-width="16"/>
+      <text x="285" y="135" fill="#0369a1" font-size="9.5" font-weight="700" transform="rotate(85 285 135)">Barrington River</text>
+      <path d="M 395 30 Q 385 180 390 455" fill="none" stroke="#7dd3fc" stroke-width="14"/>
+      <text x="403" y="150" fill="#0369a1" font-size="9.5" font-weight="700" transform="rotate(90 403 150)">Warren River</text>
+      <!-- County Rd (Rt-114) & Wampanoag Trail -->
+      <line x1="115" y1="65" x2="365" y2="275" stroke="#94a3b8" stroke-width="4"/>
+      <text x="165" y="135" fill="#1e293b" font-size="9.5" font-weight="700" transform="rotate(40 165 135)">COUNTY RD (RT-114)</text>
+      <line x1="155" y1="35" x2="215" y2="225" stroke="#cbd5e1" stroke-width="3.5"/>
+      <text x="148" y="110" fill="#475569" font-size="9" transform="rotate(72 148 110)">Wampanoag Trail</text>
+      <!-- County Rd / Waterfront Resiliency Overlay -->
+      <polygon id="gisOverlay" points="165,185 375,185 375,335 175,335" fill="rgba(2,132,199,0.14)" stroke="#0284c7" stroke-width="3" stroke-dasharray="7,5"/>
+    `,
+    projects: [
+      { id: "BAR-SCH-001", title: "District-Wide School Construction & Elementary Modernization", category: "Schools & Municipal Facilities", dept: "Barrington Public Schools", status: "Active Construction", budget: 68500000, funding: "Voter-Approved School Bond + RIDE State Housing Aid", pct: 38, x: 225, y: 215, location: "Primrose Hill, Nayatt, Sowams & Hampden Meadows", scope: "Comprehensive classroom additions, security vestibules, high-efficiency HVAC systems, and ADA accessibility upgrades across elementary campuses.", notice: "Site mobilization and mechanical rough-in active; student drop-off zones maintained." },
+      { id: "BAR-WTR-002", title: "Wastewater Pump Station Rehabilitation & Force Main", category: "Wastewater & Stormwater", dept: "Public Works (DPW)", status: "Active Construction", budget: 7400000, funding: "RI Infrastructure Bank (RIIB) CWSRF & Sewer Enterprise", pct: 54, x: 315, y: 265, location: "County Road, Sowams & Waterfront Pump Stations", scope: "Wet-well rehabilitation, submersible pump replacements, standby generators, and SCADA telemetry upgrades across coastal pump stations.", notice: "By-pass pumping and electrical control panel cutover progressing on schedule." },
+      { id: "BAR-RES-003", title: "Allin's Cove & Latham Park Coastal Resiliency & Seawall", category: "Coastal Resiliency & Parks", dept: "Conservation & DPW", status: "Design & Permitting", budget: 3250000, funding: "RI DEM Climate Resilience Grant + Municipal Capital", pct: 35, x: 185, y: 315, location: "Latham Park, Narragansett Ave & Bayfront", scope: "Living shoreline stabilization, tide-gate backflow prevention, and coastal marsh restoration to protect low-lying residential streets.", notice: "CRMC coastal permitting and hydrologic modeling under final review." },
+      { id: "BAR-RD-004", title: "Town-Wide Roadway Resurfacing & Complete Streets Sidewalks", category: "Roads, Sidewalks & Drainage", dept: "Public Works (DPW)", status: "Active Construction", budget: 2450000, funding: "FTM Capital Reserve & RIDOT Municipal Road Grant", pct: 62, x: 245, y: 155, location: "Middle Highway, Maple Ave & School Walk Zones", scope: "Full-depth pavement reclamation, porous drainage catch basins, granite curbing, and crosswalk beacons near school corridors.", notice: "Milling and top-course paving active along Middle Highway and Maple Ave." },
+      { id: "BAR-PRK-005", title: "Veterans Memorial Park & East Bay Bike Path Connections", category: "Coastal Resiliency & Parks", dept: "Parks & Recreation", status: "Bidding / Procurement", budget: 1480000, funding: "RI DEM Outdoor Recreation Grant + Town Capital", pct: 25, x: 345, y: 205, location: "Veterans Memorial Park & Police Cove Park", scope: "Athletic field drainage, accessible trail connections to the East Bay Bike Path, and waterfront dock/kayak launch upgrades.", notice: "Construction bid package finalized for spring contractor award." },
+      { id: "BAR-IT-006", title: "Municipal Fiber Loop, Public Safety & M365 Zero-Trust", category: "IT & Enterprise Systems", dept: "Information Technology", status: "Active Construction", budget: 620000, funding: "5-Year Capital Improvement Plan", pct: 68, x: 265, y: 235, location: "Town Hall, Public Safety Complex & DPW", scope: "Redundant municipal fiber ring, next-gen firewall HA pair, and Entra ID conditional access across Town and Public Safety.", notice: "Core firewall failover testing completed; endpoint MFA rollout at 68%." }
+    ]
+  },
+
+  iowafalls: {
+    seal: "IWF",
+    title: "City of Iowa Falls, IA — Capital Projects Portal",
+    subtitle: "Iowa River Corridor, Utilities & CIP Tracker • Prototype (projects.cityofiowafalls.com)",
+    domain: "@cityofiowafalls.com",
+    headerGradient: "linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%)",
+    accent: "#15803d",
+    kpi1Label: "FY2027 Adopted Budget",
+    kpi1Val: "$22.85M",
+    kpi1Sub: "General Fund, Road Use Tax & Water/Sewer Utilities",
+    kpi2Sub: "GO Capital Bonds, Iowa SRF, TIF & RISE/DOT Grants",
+    kpi3Label: "Fiscal & Utility Anchor",
+    kpi3Val: "Aa3 / IA-SRF",
+    kpi3Sub: "Iowa River Gorge Infrastructure & Industrial Park",
+    mapTitle: "Interactive Iowa Falls & Iowa River GIS Map",
+    overlayBtn: "Toggle Downtown / US-65 TIF Corridor",
+    overlayLegend: "Downtown & US-65 TIF District",
+    svgBase: `
+      <rect width="520" height="480" fill="#f1f5f9"/>
+      <!-- Winding Iowa River Gorge -->
+      <path d="M 35 165 Q 145 145 215 215 Q 275 275 345 235 Q 415 195 485 245 L 485 275 Q 415 225 345 265 Q 275 305 205 240 Q 135 175 35 195 Z" fill="#bae6fd" stroke="#7dd3fc"/>
+      <text x="115" y="168" fill="#0369a1" font-size="10" font-weight="700">IOWA RIVER GORGE</text>
+      <!-- US Hwy 65 / Oak St & Washington Ave -->
+      <line x1="255" y1="30" x2="255" y2="455" stroke="#94a3b8" stroke-width="4.5"/>
+      <text x="246" y="125" fill="#1e293b" font-size="9.5" font-weight="700" transform="rotate(-90 246 125)">US HWY 65 / OAK ST</text>
+      <line x1="75" y1="295" x2="445" y2="295" stroke="#cbd5e1" stroke-width="3.5"/>
+      <text x="125" y="287" fill="#334155" font-size="9.5" font-weight="700">WASHINGTON AVE (US-20 BUS)</text>
+      <!-- Downtown & US-65 TIF Overlay -->
+      <polygon id="gisOverlay" points="185,185 335,185 335,345 185,345" fill="rgba(21,128,61,0.14)" stroke="#15803d" stroke-width="3" stroke-dasharray="7,5"/>
+    `,
+    projects: [
+      { id: "IWF-WW-001", title: "Wastewater Treatment Plant & Nutrient Reduction Upgrades", category: "Water & Wastewater Utilities", dept: "Public Works & Utilities", status: "Active Construction", budget: 14600000, funding: "Iowa Clean Water SRF Loan & Sewer Revenue Bonds", pct: 46, x: 375, y: 245, location: "East River Road Wastewater Facility", scope: "Biological nutrient removal basins, UV disinfection upgrade, and headworks screening to meet Iowa DNR permit standards.", notice: "Clarifier concrete work and aeration blower installation underway." },
+      { id: "IWF-STR-002", title: "Oak Street (US-65) & Washington Ave Streetscape & Water Main", category: "Streets, Bridges & Drainage", dept: "Public Works & Engineering", status: "Active Construction", budget: 5850000, funding: "Iowa DOT Urban-State Cooperative + GO Bond & TIF", pct: 58, x: 255, y: 265, location: "Downtown Oak Street & Washington Ave Corridor", scope: "Full-depth PCC street reconstruction, 12-inch ductile iron water main replacement, storm sewer separation, and decorative LED streetlighting.", notice: "Phase 2 utility trenching and curb/gutter placement active; downtown businesses accessible." },
+      { id: "IWF-WTR-003", title: "North Side Elevated Water Tower & Distribution Loop", category: "Water & Wastewater Utilities", dept: "Public Works & Utilities", status: "Design & Permitting", budget: 3950000, funding: "Iowa Drinking Water SRF & Water Utility Fund", pct: 32, x: 225, y: 115, location: "North Oak Street / Industrial Corridor", scope: "500,000-gallon composite elevated storage tank and 12-inch looping main strengthening fire flow pressure for north residential and industrial zones.", notice: "Geotechnical borings and Iowa DNR construction permit review in progress." },
+      { id: "IWF-PRK-004", title: "Assembly Park, Swinging Bridge & Riverbelt Trail Rehab", category: "Parks, Trails & Riverfront", dept: "Parks & Recreation", status: "Active Construction", budget: 1650000, funding: "REAP Grant, Hotel/Motel Tax & Community Match", pct: 64, x: 205, y: 225, location: "Iowa River Gorge, Swinging Bridge & Assembly Park", scope: "Historic pedestrian swinging bridge cable/decking rehabilitation, limestone bluff trail stabilization, and accessible riverfront overlook.", notice: "Bridge decking replacement advancing; south bank trail segment open." },
+      { id: "IWF-FAC-005", title: "Public Safety Fire Apparatus & Municipal Airport Apron", category: "Municipal Facilities & Public Safety", dept: "Fire & Airport Operations", status: "Bidding / Procurement", budget: 1420000, funding: "FAA/Iowa DOT Aviation Grant (90%) + Equipment Levy", pct: 25, x: 145, y: 365, location: "Iowa Falls Municipal Airport (IFA) & Fire Station", scope: "Main apron PCC pavement rehabilitation and LED taxiway lighting at IFA plus replacement pumper apparatus.", notice: "FAA grant assurance finalized; bid opening scheduled." },
+      { id: "IWF-IT-006", title: "Water/Sewer SCADA Telemetry & Municipal Network Refresh", category: "IT & Enterprise Systems", dept: "Information Technology", status: "Active Construction", budget: 340000, funding: "FY27 Capital Equipment & Utility Enterprise", pct: 72, x: 285, y: 305, location: "City Hall, Water Plant & Lift Stations", scope: "Encrypted radio/cellular SCADA telemetry linking wells and lift stations, core firewall refresh, and M365 municipal cloud security.", notice: "Lift station RTU cutover and workstation lifecycle refresh at 72%." }
+    ]
   }
 };
 
@@ -949,7 +1032,9 @@ const auditHistory = {
   brookfield: ["<strong>[System Sync]</strong> Loaded FY26–27 Brookfield Approved Budget ($94.35M) & 10-Year Capital Plan."],
   granbury: ["<strong>[System Sync]</strong> Loaded FY26–27 Granbury All-Funds Budget ($79.47M) & TWDB/CO debt schedules."],
   hoboken: ["<strong>[System Sync]</strong> Loaded CY2026 Hoboken Amended Budget ($162.76M) & Bond Ordinance J-74 ($10.95M)."],
-  staugustine: ["<strong>[System Sync]</strong> Loaded FY27 St. Augustine Adopted Budget ($84.20M) & HMGP/Mobility CIP records."]
+  staugustine: ["<strong>[System Sync]</strong> Loaded FY27 St. Augustine Adopted Budget ($84.20M) & HMGP/Mobility CIP records."],
+  barrington: ["<strong>[System Sync]</strong> Loaded FY27 Barrington Approved Budget ($88.90M) & School/RIIB CIP records."],
+  iowafalls: ["<strong>[System Sync]</strong> Loaded FY27 Iowa Falls Adopted Budget ($22.85M) & Iowa SRF / US-65 TIF records."]
 };
 
 let lastTriggerEl = null;

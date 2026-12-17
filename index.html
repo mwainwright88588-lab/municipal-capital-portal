@@ -329,6 +329,7 @@
     <button class="town-tab" onclick="selectTown('staugustine', this)">St. Augustine, FL</button>
     <button class="town-tab" onclick="selectTown('barrington', this)">Barrington, RI</button>
     <button class="town-tab" onclick="selectTown('iowafalls', this)">Iowa Falls, IA</button>
+    <button class="town-tab" onclick="selectTown('kauai', this)">County of Kauaʻi, HI</button>
   </div>
 </div>
 
@@ -509,7 +510,7 @@
     <div class="gov-eval-panel" style="margin-top:0;">
       <div class="panel-head">
         <h2 id="govPanelTitle">Mandatory Municipal Vendor Evaluation Questions</h2>
-        <span style="font-size:12px; color:var(--muted);">Active for all 11 municipalities • Zero-Footprint &amp; Sovereign Guardrails</span>
+        <span style="font-size:12px; color:var(--muted);">Active for all 12 municipalities • Zero-Footprint &amp; Sovereign Guardrails</span>
       </div>
 
       <div class="gov-eval-grid">
@@ -1018,6 +1019,50 @@ const municipalities = {
       { id: "IWF-FAC-005", title: "Public Safety Fire Apparatus & Municipal Airport Apron", category: "Municipal Facilities & Public Safety", dept: "Fire & Airport Operations", status: "Bidding / Procurement", budget: 1420000, funding: "FAA/Iowa DOT Aviation Grant (90%) + Equipment Levy", pct: 25, x: 145, y: 365, location: "Iowa Falls Municipal Airport (IFA) & Fire Station", scope: "Main apron PCC pavement rehabilitation and LED taxiway lighting at IFA plus replacement pumper apparatus.", notice: "FAA grant assurance finalized; bid opening scheduled." },
       { id: "IWF-IT-006", title: "Water/Sewer SCADA Telemetry & Municipal Network Refresh", category: "IT & Enterprise Systems", dept: "Information Technology", status: "Active Construction", budget: 340000, funding: "FY27 Capital Equipment & Utility Enterprise", pct: 72, x: 285, y: 305, location: "City Hall, Water Plant & Lift Stations", scope: "Encrypted radio/cellular SCADA telemetry linking wells and lift stations, core firewall refresh, and M365 municipal cloud security.", notice: "Lift station RTU cutover and workstation lifecycle refresh at 72%." }
     ]
+  },
+
+  kauai: {
+    seal: "KAU",
+    title: "County of Kauaʻi, HI — Capital Projects Portal",
+    subtitle: "Garden Isle Infrastructure, Resilience & CIP Tracker • Prototype (projects.kauai.gov)",
+    domain: "@kauai.gov",
+    headerGradient: "linear-gradient(135deg, #0b3d3b 0%, #146356 100%)",
+    accent: "#0d9488",
+    kpi1Label: "FY2027 Operating & CIP Budget",
+    kpi1Val: "$325.40M",
+    kpi1Sub: "General Fund, Highway, Wastewater & Water Utility",
+    kpi2Sub: "County GO Bonds, FEMA HMGP, FHWA/HDOT & State SRF",
+    kpi3Label: "Bond Rating & Fiscal Anchor",
+    kpi3Val: "Aa1 / HI-SRF",
+    kpi3Sub: "Coastal Highway Resilience, Water & Public Safety",
+    mapTitle: "Interactive County of Kauaʻi GIS & Corridor Map",
+    overlayBtn: "Toggle Kūhiō Hwy / Coastal Resilience Zone",
+    overlayLegend: "Kūhiō Hwy & Coastal Resilience Zone",
+    svgBase: `
+      <rect width="520" height="480" fill="#bae6fd"/>
+      <text x="65" y="65" fill="#0369a1" font-size="10.5" font-weight="700" letter-spacing="1.5">PACIFIC OCEAN</text>
+      <!-- Kauaʻi Island Silhouette -->
+      <path d="M 155 125 Q 245 75 345 110 Q 425 145 435 235 Q 430 325 355 375 Q 260 405 165 365 Q 85 320 90 225 Q 95 160 155 125 Z" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+      <!-- Central Interior Highlight (Mount Waiʻaleʻale) -->
+      <ellipse cx="265" cy="235" rx="46" ry="38" fill="#e2e8f0" stroke="#cbd5e1"/>
+      <text x="265" y="232" text-anchor="middle" fill="#475569" font-size="8.5" font-weight="700">Mt. Waiʻaleʻale</text>
+      <text x="265" y="244" text-anchor="middle" fill="#64748b" font-size="7.5">Watershed</text>
+      <!-- Kūhiō Hwy (North/East) & Kaumualiʻi Hwy (South/West) -->
+      <path d="M 185 120 Q 295 85 395 155 Q 425 220 398 295" fill="none" stroke="#94a3b8" stroke-width="4"/>
+      <text x="305" y="102" fill="#1e293b" font-size="9" font-weight="700">KŪHIŌ HWY (RT-56)</text>
+      <path d="M 398 295 Q 340 365 235 375 Q 145 365 110 295" fill="none" stroke="#94a3b8" stroke-width="4"/>
+      <text x="200" y="392" fill="#1e293b" font-size="9" font-weight="700">KAUMUALIʻI HWY (RT-50)</text>
+      <!-- Coastal Resilience / Kūhiō Corridor Overlay -->
+      <path id="gisOverlay" d="M 340 112 Q 418 165 422 285 Q 375 352 285 372" fill="none" stroke="#0d9488" stroke-width="5" stroke-dasharray="8,5"/>
+    `,
+    projects: [
+      { id: "KAU-WW-001", title: "Wailua & Līhuʻe Wastewater Treatment Plant Expansion", category: "Water & Wastewater Utilities", dept: "Public Works (Wastewater)", status: "Active Construction", budget: 48500000, funding: "Hawaiʻi Clean Water SRF Loan & Sewer Revenue Bonds", pct: 44, x: 392, y: 215, location: "Wailua-Kapaʻa & Līhuʻe Service Areas", scope: "Secondary treatment capacity expansion, SCADA automation, nutrient reduction, and recycled water infrastructure serving the east side.", notice: "Headworks upgrades and underground effluent main trenching active." },
+      { id: "KAU-RD-002", title: "Kūhiō Highway Slope Stabilization & Coastal Drainage", category: "Roads, Bridges & Resilience", dept: "Public Works (Engineering)", status: "Active Construction", budget: 31200000, funding: "FHWA Emergency Relief, HDOT & FEMA HMGP", pct: 52, x: 295, y: 112, location: "North Shore / Hanalei Hill & East Coast Corridor", scope: "Slope anchoring, rockfall mitigation, culvert hardening, and resilient drainage outfalls protecting the island's primary coastal arterial.", notice: "Single-lane alternating traffic windows active during weekday daylight hours." },
+      { id: "KAU-WTR-003", title: "Department of Water Transmission Main & Storage Tanks", category: "Water & Wastewater Utilities", dept: "Department of Water", status: "Active Construction", budget: 24600000, funding: "Hawaiʻi Drinking Water SRF & Water Utility Fund", pct: 58, x: 265, y: 345, location: "Kalaheo, Kōloa & Poʻipū Water Systems", scope: "Replacement of aging transmission mains, seismic-rated concrete storage reservoirs, and booster pump station reliability upgrades.", notice: "Pipe tie-in and pressure testing underway along south shore feeder corridors." },
+      { id: "KAU-HSG-004", title: "Lima Ola Workforce Housing Phase II Infrastructure", category: "Housing & Community Dev.", dept: "County Housing Agency", status: "Design & Permitting", budget: 18400000, funding: "County Housing Bond, HOME & State HHFDC Funds", pct: 35, x: 165, y: 315, location: "ʻEleʻele / West Side Workforce Housing District", scope: "Off-site roadway, water, sewer, and drainage backbone supporting phased multi-family and single-family affordable housing.", notice: "Subdivision grading plans and utility permitting advancing." },
+      { id: "KAU-PRK-005", title: "Ke Ala Hele Makālae Coastal Path & Park Resilience", category: "Parks, Trails & Shoreline", dept: "Parks & Recreation", status: "Bidding / Procurement", budget: 9800000, funding: "Federal TAP Grant (80%) & County CIP Match", pct: 25, x: 405, y: 170, location: "Kapaʻa to Anahola Shared-Use Coastal Path", scope: "Multi-use coastal pedestrian and bicycle path extension with shoreline erosion stabilization and accessible trailhead amenities.", notice: "Bid documents finalized for coastal contractor solicitation." },
+      { id: "KAU-IT-006", title: "Island-Wide Public Safety Radio, Fiber & M365 Zero-Trust", category: "IT & Enterprise Systems", dept: "Information Technology", status: "Active Construction", budget: 4250000, funding: "5-Year Capital Improvement Plan & Homeland Security", pct: 68, x: 355, y: 285, location: "Līhuʻe Civic Center, Police/Fire & Remote Sites", scope: "Redundant emergency communications microwave/fiber backhaul, next-gen firewall HA pairs, and Entra ID conditional access.", notice: "Emergency dispatch failover testing completed; endpoint MFA at 68%." }
+    ]
   }
 };
 
@@ -1034,7 +1079,8 @@ const auditHistory = {
   hoboken: ["<strong>[System Sync]</strong> Loaded CY2026 Hoboken Amended Budget ($162.76M) & Bond Ordinance J-74 ($10.95M)."],
   staugustine: ["<strong>[System Sync]</strong> Loaded FY27 St. Augustine Adopted Budget ($84.20M) & HMGP/Mobility CIP records."],
   barrington: ["<strong>[System Sync]</strong> Loaded FY27 Barrington Approved Budget ($88.90M) & School/RIIB CIP records."],
-  iowafalls: ["<strong>[System Sync]</strong> Loaded FY27 Iowa Falls Adopted Budget ($22.85M) & Iowa SRF / US-65 TIF records."]
+  iowafalls: ["<strong>[System Sync]</strong> Loaded FY27 Iowa Falls Adopted Budget ($22.85M) & Iowa SRF / US-65 TIF records."],
+  kauai: ["<strong>[System Sync]</strong> Loaded FY27 County of Kauaʻi Budget ($325.40M) & Coastal Resilience / HI-SRF CIP records."]
 };
 
 let lastTriggerEl = null;

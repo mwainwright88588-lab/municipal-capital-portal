@@ -51,16 +51,28 @@
     background: #0284c7; color: #fff; font-weight: 800; font-size: 11px;
     padding: 3px 8px; border-radius: 4px; letter-spacing: 0.5px; text-transform: uppercase;
   }
-  .town-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .console-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .town-tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   .town-tab {
     background: rgba(255,255,255,0.08); color: #cbd5e1;
     border: 1px solid rgba(255,255,255,0.16);
-    padding: 6px 12px; border-radius: 6px; font-size: 12.5px;
+    padding: 5px 11px; border-radius: 6px; font-size: 12px;
     font-weight: 600; cursor: pointer; transition: all 0.15s;
   }
   .town-tab:hover { background: rgba(255,255,255,0.16); color: #fff; }
   .town-tab.active {
     background: #38bdf8; color: #091929; border-color: #38bdf8; font-weight: 800;
+  }
+  .muni-select-wrap { display: flex; align-items: center; gap: 6px; }
+  .muni-select-wrap label { font-size: 12px; color: #cbd5e1; font-weight: 600; }
+  .muni-select {
+    background: #0f2942; color: #ffffff;
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    padding: 5px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; min-width: 225px;
+  }
+  .muni-select option, .muni-select optgroup {
+    background: #0f2942; color: #ffffff;
   }
 
   /* Municipal Portal Header */
@@ -311,25 +323,41 @@
 </head>
 <body>
 
-<!-- Multi-Municipality Sales & Demo Console Bar -->
+<!-- Multi-Municipality Sales & Demo Console Bar (Hybrid: Quick Tabs + Grouped Dropdown) -->
 <div class="console-bar">
   <div class="console-left">
     <span class="console-pill">Live Demo Console</span>
-    <span>Public Municipal Data • Switch Municipality:</span>
+    <span>Recent:</span>
+    <div class="town-tabs" id="townTabs" role="group" aria-label="Recently Viewed Municipalities">
+      <button type="button" class="town-tab active" data-town="mashpee" onclick="selectTown('mashpee', this)">Mashpee, MA</button>
+      <button type="button" class="town-tab" data-town="jamestown" onclick="selectTown('jamestown', this)">Jamestown, RI</button>
+      <button type="button" class="town-tab" data-town="austin" onclick="selectTown('austin', this)">Austin, TX</button>
+    </div>
   </div>
-  <div class="town-tabs" id="townTabs">
-    <button class="town-tab active" onclick="selectTown('mashpee', this)">Mashpee, MA</button>
-    <button class="town-tab" onclick="selectTown('jamestown', this)">Jamestown, RI</button>
-    <button class="town-tab" onclick="selectTown('brookfield', this)">Brookfield, CT</button>
-    <button class="town-tab" onclick="selectTown('granbury', this)">Granbury, TX</button>
-    <button class="town-tab" onclick="selectTown('austin', this)">Austin, TX</button>
-    <button class="town-tab" onclick="selectTown('mcallen', this)">McAllen, TX</button>
-    <button class="town-tab" onclick="selectTown('mission', this)">Mission, TX</button>
-    <button class="town-tab" onclick="selectTown('hoboken', this)">Hoboken, NJ</button>
-    <button class="town-tab" onclick="selectTown('staugustine', this)">St. Augustine, FL</button>
-    <button class="town-tab" onclick="selectTown('barrington', this)">Barrington, RI</button>
-    <button class="town-tab" onclick="selectTown('iowafalls', this)">Iowa Falls, IA</button>
-    <button class="town-tab" onclick="selectTown('kauai', this)">County of Kauaʻi, HI</button>
+  <div class="console-right">
+    <div class="muni-select-wrap">
+      <label for="muniDropdown">All 12 Municipalities:</label>
+      <select id="muniDropdown" class="muni-select" onchange="selectTown(this.value, null)">
+        <optgroup label="New England &amp; Northeast">
+          <option value="mashpee" selected>Mashpee, MA</option>
+          <option value="jamestown">Jamestown, RI</option>
+          <option value="barrington">Barrington, RI</option>
+          <option value="brookfield">Brookfield, CT</option>
+          <option value="hoboken">Hoboken, NJ</option>
+        </optgroup>
+        <optgroup label="Texas">
+          <option value="austin">Austin, TX</option>
+          <option value="granbury">Granbury, TX</option>
+          <option value="mcallen">McAllen, TX</option>
+          <option value="mission">Mission, TX</option>
+        </optgroup>
+        <optgroup label="Southeast, Midwest &amp; Pacific">
+          <option value="staugustine">St. Augustine, FL</option>
+          <option value="iowafalls">Iowa Falls, IA</option>
+          <option value="kauai">County of Kauaʻi, HI</option>
+        </optgroup>
+      </select>
+    </div>
   </div>
 </div>
 
@@ -1068,6 +1096,30 @@ const municipalities = {
 
 let currentKey = "mashpee";
 let showOverlay = true;
+const recentLabels = {
+  mashpee: "Mashpee, MA",
+  jamestown: "Jamestown, RI",
+  brookfield: "Brookfield, CT",
+  granbury: "Granbury, TX",
+  austin: "Austin, TX",
+  mcallen: "McAllen, TX",
+  mission: "Mission, TX",
+  hoboken: "Hoboken, NJ",
+  staugustine: "St. Augustine, FL",
+  barrington: "Barrington, RI",
+  iowafalls: "Iowa Falls, IA",
+  kauai: "County of Kauaʻi, HI"
+};
+let recentTowns = ["mashpee", "jamestown", "austin"];
+
+function renderRecentTabs() {
+  const container = document.getElementById("townTabs");
+  if (!container) return;
+  container.innerHTML = recentTowns.map(k => {
+    const active = k === currentKey;
+    return `<button type="button" class="town-tab${active ? " active" : ""}" data-town="${k}" aria-pressed="${active}" onclick="selectTown('${k}', this)">${recentLabels[k] || k}</button>`;
+  }).join("");
+}
 const auditHistory = {
   mashpee: ["<strong>[System Sync]</strong> Loaded FY27 Mashpee CIP & Phase II Wastewater ($96.1M CWSRF) records."],
   jamestown: ["<strong>[System Sync]</strong> Loaded FY27 Jamestown CIP, North Reservoir RIIB SRF & East Ferry Resiliency records."],
@@ -1133,11 +1185,12 @@ function syncOverlayUI() {
 
 function selectTown(key, btn) {
   currentKey = key;
-  document.querySelectorAll(".town-tab").forEach(t => {
-    const active = btn ? (t === btn) : (t.textContent.toLowerCase().includes(key));
-    t.classList.toggle("active", active);
-    t.setAttribute("aria-pressed", String(active));
-  });
+  recentTowns = [key, ...recentTowns.filter(k => k !== key)].slice(0, 3);
+  renderRecentTabs();
+  const dd = document.getElementById("muniDropdown");
+  if (dd && dd.value !== key) {
+    dd.value = key;
+  }
   const m = municipalities[key];
 
   document.getElementById("portalHeader").style.background = m.headerGradient;
@@ -1460,7 +1513,7 @@ document.addEventListener("input", (ev) => {
   if (ev.target && ev.target.id === "m365Notice") updateNoticeCounter();
 });
 
-selectTown("mashpee", document.querySelector(".town-tab"));
+selectTown("mashpee", document.querySelector('.town-tab[data-town="mashpee"]'));
 </script>
 </body>
 </html>

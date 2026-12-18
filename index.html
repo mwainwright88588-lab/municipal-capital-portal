@@ -327,7 +327,7 @@
 <div class="console-bar">
   <div class="console-left">
     <span class="console-pill">Live Demo Console</span>
-    <span>Recent:</span>
+    
     <div class="town-tabs" id="townTabs" role="group" aria-label="Recently Viewed Municipalities">
       <button type="button" class="town-tab active" data-town="mashpee" onclick="selectTown('mashpee', this)">Mashpee, MA</button>
       <button type="button" class="town-tab" data-town="jamestown" onclick="selectTown('jamestown', this)">Jamestown, RI</button>
@@ -336,7 +336,7 @@
   </div>
   <div class="console-right">
     <div class="muni-select-wrap">
-      <label for="muniDropdown">All 12 Municipalities:</label>
+      <label for="muniDropdown">Municipality:</label>
       <select id="muniDropdown" class="muni-select" onchange="selectTown(this.value, null)">
         <optgroup label="New England &amp; Northeast">
           <option value="mashpee" selected>Mashpee, MA</option>
